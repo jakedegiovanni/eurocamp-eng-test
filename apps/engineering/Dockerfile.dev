@@ -1,7 +1,5 @@
 FROM node:lts-gallium
 
-RUN apt-get update -y && npm install -g nx && npm install -g @nrwl/cli
-
 COPY --chown=node:node . /usr/src/app
 
 WORKDIR /usr/src/app

@@ -1,7 +1,7 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { Parc } from "./parc.model";
+import { ParcV1Dto, ParcV1CreateContract, AllParcsV1Dto } from "@eurocamp/models";
 
-export class ParcResponseDto implements Parc {
+export class ParcResponseDto implements ParcV1Dto {
   @ApiProperty()
   id!: string;
 
@@ -12,12 +12,12 @@ export class ParcResponseDto implements Parc {
   description: string;
 }
 
-export class AllParcResponseContract {
+export class AllParcResponseContract implements AllParcsV1Dto {
   @ApiProperty({isArray: true, type: AllParcResponseContract })
-  data!: Parc[];
+  data!: ParcV1Dto[];
 }
 
-export class ParcRequestContract {
+export class ParcRequestContract implements ParcV1CreateContract {
   @ApiProperty()
   name: string;
 

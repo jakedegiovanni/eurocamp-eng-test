@@ -16,6 +16,8 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@eurocamp/client": ["libs/client/src/index.ts"],
+      "@eurocamp/models": ["libs/models/src/index.ts"],
       "@eurocamp/server": ["libs/server/src/index.ts"]
     }
   },

@@ -38,3 +38,23 @@ Monitoring and observability are core tenants within a service so that the team 
 
 For TypeScript and Node specifically incorporating schemas into the trust boundaries of your service since TypeScript doesn't exist at runtime. Rather than doing basic checks a such as "typeof" or "<" a fully formed schema serves as both excellent requirements documentation and also leverages battle tested validation apis.
 
+## Task 3
+
+```bash
+nvm install
+nvm use
+npm run test:client
+```
+
+or
+
+```bash
+docker compose exec eurocamp-api npm run test:client
+```
+
+I did a small move of some api models to a common libs/model package so I could share dto types for the v1 endpoints between the api and the client as well as moved the types to be based off of zod schemas. In production I would probably look to have the full api interface shared and then implemented by both the controller and the client but wanted to avoid extensive refactors.
+
+Core client code within `libs/client/src/lib/client.ts`.
+The tests for this client are within `libs/client/src/lib/client.spec.ts`.
+
+Exponential backoff implemented for potentially recoverable errors.

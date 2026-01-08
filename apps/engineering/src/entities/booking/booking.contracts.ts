@@ -1,7 +1,7 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { Booking } from "./booking.model";
+import { BookingV1Dto, BookingV1CreateContract, AllBookingsV1Dto } from "@eurocamp/models";
 
-export class BookingResponseDto implements Booking {
+export class BookingResponseDto implements BookingV1Dto {
   @ApiProperty()
   id!: string;
 
@@ -21,12 +21,12 @@ export class BookingResponseDto implements Booking {
   comments?: string;
 }
 
-export class AllBookingResponseContract {
+export class AllBookingResponseContract implements AllBookingsV1Dto {
   @ApiProperty({isArray: true, type: AllBookingResponseContract })
-  data!: Booking[];
+  data!: BookingV1Dto[];
 }
 
-export class BookingRequestContract {
+export class BookingRequestContract implements BookingV1CreateContract {
   @ApiProperty()
   user: string;
 

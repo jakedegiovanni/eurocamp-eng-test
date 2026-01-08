@@ -1,7 +1,7 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { User } from "./user.model";
+import { UserV1Dto, UserV1CreateContract, AllUsersV1Dto } from "@eurocamp/models";
 
-export class UserResponseDto implements User {
+export class UserResponseDto implements UserV1Dto {
   @ApiProperty()
   id!: string;
 
@@ -12,12 +12,12 @@ export class UserResponseDto implements User {
   email!: string;
 }
 
-export class AllUserResponseContract {
+export class AllUserResponseContract implements AllUsersV1Dto {
   @ApiProperty({isArray: true, type: AllUserResponseContract })
-  data!: User[];
+  data!: UserV1Dto[];
 }
 
-export class CreateUserContract {
+export class CreateUserContract implements UserV1CreateContract {
   @ApiProperty()
   name!: string;
 
