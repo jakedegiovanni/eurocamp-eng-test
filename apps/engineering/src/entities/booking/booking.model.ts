@@ -9,7 +9,7 @@ export interface Booking {
 }
 
 @Entity({ name: 'bookings'})
-export class BookingModel {
+export class BookingModel implements Booking {
   @PrimaryColumn()
   id!: string;
 
